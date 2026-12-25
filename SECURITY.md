@@ -1,24 +1,24 @@
-# Security Policy
+# Политика безопасности
 
-## Supported Versions
+## Поддерживаемые версии
 
-Only the latest `0.1.x` commit is supported before a stable release.
+До стабильного выпуска поддерживается только последняя версия ветки `0.1.x`.
 
-## Reporting a Vulnerability
+## Сообщение об уязвимости
 
-Open a private security advisory on GitHub when available, or contact the repository owner directly.
+Если это доступно, создайте закрытое уведомление о безопасности на GitHub или свяжитесь напрямую с владельцем репозитория.
 
-Include:
+Укажите:
 
-- Affected event and rule file.
-- Hook input that triggers the issue.
-- Expected official output.
-- Actual output or failure mode.
-- Whether fail-closed behavior blocked or allowed the action.
+- Затронутое событие и файл правила.
+- Входные данные хука, вызывающие проблему.
+- Ожидаемый официальный результат.
+- Фактический результат или характер сбоя.
+- Заблокировало или разрешило ли действие поведение отказа по умолчанию (`fail-closed`).
 
-## Runtime Safety Contract
+## Контракт безопасности среды выполнения
 
-- Hook input and output are validated against official Codex schemas.
-- Rule files validate against event-owned rule schemas.
-- Unsupported rule data should fail closed for blocking-capable events.
-- Log redaction must be configured for environments that write sensitive hook inputs.
+- Входные и выходные данные хука проверяются по официальным схемам Codex.
+- Файлы правил проверяются по схемам, принадлежащим соответствующим событиям.
+- Неподдерживаемые данные правил должны приводить к отказу для событий, способных блокировать действие.
+- Для сред, записывающих чувствительные входные данные хуков, необходимо настроить редактирование журналов.

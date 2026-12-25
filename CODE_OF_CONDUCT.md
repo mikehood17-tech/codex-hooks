@@ -1,25 +1,25 @@
-# Code of Conduct
+# Кодекс поведения
 
-This project follows the Contributor Covenant Code of Conduct, version 2.1.
+В проекте действует Кодекс поведения Contributor Covenant версии 2.1.
 
-## Our Pledge
+## Наше обещание
 
-We pledge to make participation in this project respectful and harassment-free for everyone.
+Мы стремимся сделать участие в проекте уважительным и свободным от домогательств для всех.
 
-## Expected Behavior
+## Ожидаемое поведение
 
-- Use welcoming and inclusive language.
-- Respect differing viewpoints and experiences.
-- Accept constructive feedback.
-- Focus on what is best for the project.
+- Используйте доброжелательный и инклюзивный язык.
+- Уважайте различия во взглядах и опыте.
+- Принимайте конструктивную обратную связь.
+- Сосредоточьтесь на том, что лучше для проекта.
 
-## Unacceptable Behavior
+## Недопустимое поведение
 
-- Harassment, insults, or discriminatory language.
-- Public or private abuse.
-- Publishing private information without permission.
-- Conduct that would reasonably be considered inappropriate in a professional setting.
+- Домогательства, оскорбления и дискриминационные высказывания.
+- Публичные или личные нападки.
+- Публикация личной информации без разрешения.
+- Поведение, которое обоснованно считается неподобающим в профессиональной среде.
 
-## Enforcement
+## Применение кодекса
 
-Project maintainers may remove comments, commits, issues, or other contributions that violate this code of conduct.
+Сопровождающие проекта могут удалять комментарии, коммиты, задачи и другие материалы, нарушающие этот кодекс.

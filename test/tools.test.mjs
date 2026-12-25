@@ -105,6 +105,6 @@ test('CLI tools commands project the tools owner', () => {
   assert.ok(described.value.gates.includes('GATE-TOOLS-OBJECT-TREE-01'))
 
   out = runCli('tools', 'help', '--adapter', 'cli')
-  assert.match(out, /codex-hooks tools for cli/)
+  assert.match(out, /Инструменты codex-hooks для адаптера cli/)
   assert.match(out, /tools\.help\.list/)
 })

@@ -18,7 +18,7 @@ export function renderHooksConfig(options = {}) {
         type: 'command',
         command,
         timeout,
-        statusMessage: `codex-hooks ${eventName}`,
+        statusMessage: `codex-hooks: обработка ${eventName}`,
       }],
     }]
   }

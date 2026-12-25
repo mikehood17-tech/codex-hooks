@@ -1,57 +1,58 @@
 ---
 name: codex-hooks-compiler
-description: Use when compiling policy/user.json requirements into codex-hooks trigger + feature + output rule data or compiler log records. Invoke whenever a requirement needs a rule file, an existing requirement changes, or the user asks how plain-language hook behavior becomes executable rule data.
+description: Применяйте при компиляции требований из policy/user.json в данные правил codex-hooks trigger + feature + output или записи журнала компилятора. Используйте каждый раз, когда требованию нужен файл правила, меняется существующее требование или пользователь спрашивает, как поведение хука на естественном языке преобразуется в исполняемые данные правила.
 ---
 
-# codex-hooks compiler
+# Компилятор codex-hooks
 
-Compile user requirements into trigger + feature + output rule data the codex-hooks runtime can execute deterministically. If the compiler cannot express a requirement, write compiler feedback as log information and exit non-zero; do not create a separate gap artifact.
+Компилируйте требования пользователя в данные правил trigger + feature + output, которые среда выполнения codex-hooks может детерминированно исполнять. Если требование нельзя выразить, запишите сведения о компиляции в журнал и завершитесь с ненулевым кодом; не создавайте отдельный артефакт с пробелами.
 
-## When to Use
+## Когда применять
 
-- A new requirement has been added to `policy/user.json` and needs a rule.
-- An existing requirement changed and the corresponding rule file must be regenerated.
-- A prior compiler log says the current event rule schema or feature set cannot express a requirement, and a feature module may now cover it.
+- В `policy/user.json` добавлено требование, для которого нужно создать правило.
+- Изменилось существующее требование, и соответствующий файл правила нужно пересоздать.
+- В предыдущей записи компилятора сказано, что схема правила события или набор функций не позволяют выразить требование, а теперь появилась подходящая функция.
 
-Do not use for: runtime hot path, rule schema design changes, feature implementation.
+Не применяйте для: горячего пути среды выполнения, изменения схемы правил или реализации функций.
 
-## Inputs
+## Входные данные
 
-- `policy/user.json` requirement data: `requirements[] = { id, event, enabled, requirement }`.
-- Official Codex input schema: `schema/api/openai-codex/generated/<event>.command.input.schema.json`.
-- Official Codex output schema: `schema/api/openai-codex/generated/<event>.command.output.schema.json`.
-- Event rule schema: `src/events/<event>/<event>.rule.schema.json`.
-- Feature schemas: `src/features/<feature>/schema.json`.
+- Данные требований из `policy/user.json`: `requirements[] = { id, event, enabled, requirement }`.
+- Официальная схема входных данных Codex: `schema/api/openai-codex/generated/<event>.command.input.schema.json`.
+- Официальная схема выходных данных Codex: `schema/api/openai-codex/generated/<event>.command.output.schema.json`.
+- Схема правила события: `src/events/<event>/<event>.rule.schema.json`.
+- Схемы функций: `src/features/<feature>/schema.json`.
 
-## Steps
+## Шаги
 
-1. Read one requirement: stable `id`, `event`, user-owned `enabled`, and plain `requirement` text.
-2. Read the event input schema, event rule schema, output schema, and needed feature schemas.
-3. Draft rule data for `policy/rules/<event>/<id>.rule.json`.
-4. Rule data uses only:
-   - `trigger`: flat official input paths to literal expected values.
-   - `feature`: module-owned feature data, keyed by feature name and validated by that feature schema.
-   - `output`: official event output data.
-5. Run examples against `applyRule` when examples exist.
-6. If the requirement cannot be expressed, write a compiler log record such as `compile.gap`, `compile.trace`, or `compile.diagnostic` and exit non-zero.
+1. Прочитайте одно требование: стабильные `id`, `event`, принадлежащее пользователю `enabled` и текст `requirement`.
+2. Прочитайте схему входных данных события, схему его правила, схему результата и нужные схемы функций.
+3. Подготовьте данные правила для `policy/rules/<event>/<id>.rule.json`.
+4. Используйте только следующие поля данных правила:
+   - `trigger`: плоские пути официального ввода со значениями, которым они должны соответствовать.
+   - `feature`: данные функций, принадлежащих модулям, индексируемые именем функции и проверяемые по её схеме.
+   - `output`: официальные данные результата события.
+5. Если есть примеры, проверьте их через `applyRule`.
+6. Если требование нельзя выразить, запишите запись компилятора, например `compile.gap`, `compile.trace` или `compile.diagnostic`, и завершитесь с ненулевым кодом.
 
-## Outputs
+## Результаты
 
-- Success: `policy/rules/<event>/<requirement-id>.rule.json`.
-- Failure: log information only; no persistent separate gap file or extra schema root.
+- Успех: `policy/rules/<event>/<requirement-id>.rule.json`.
+- Ошибка: только сведения в журнале; не создавайте отдельный постоянный файл пробелов или дополнительную корневую схему.
 
-Hard rules:
-- Runtime never reads `policy/user.json`.
-- Rule id equals requirement id and rule filename.
-- Rule `enabled` equals requirement `enabled`; missing values normalize to `true`.
-- Rule trigger paths validate against the event input schema.
-- Rule feature entries validate against module-owned feature schemas.
-- Rule output validates against the official output schema.
-- Never write `fields[]`, `conditions[]`, `process`, `params`, or `write` into runtime rule data.
-- Never silent-catch errors or invent output fields.
+Обязательные правила:
 
-## References
+- Среда выполнения никогда не читает `policy/user.json`.
+- Идентификатор правила совпадает с идентификатором требования и именем файла правила.
+- `enabled` правила совпадает с `enabled` требования; отсутствующее значение нормализуется в `true`.
+- Пути `trigger` проверяются по схеме входных данных события.
+- Записи `feature` проверяются по схемам соответствующих модулей.
+- `output` проверяется по официальной схеме результата.
+- Не добавляйте `fields[]`, `conditions[]`, `process`, `params` или `write` в данные правил среды выполнения.
+- Не подавляйте ошибки молча и не придумывайте поля результата.
 
-- references/rule-fixture.md — trigger + feature + output rule fixture
-- references/gap-fixture.md — compiler log fixture for an uncompiled requirement
-- references/feature-picking.md — feature picking heuristics
+## Справочные материалы
+
+- `references/rule-fixture.md` — пример правила trigger + feature + output.
+- `references/gap-fixture.md` — запись в журнал компилятора для некомпилируемого требования.
+- `references/feature-picking.md` — эвристики выбора функции.

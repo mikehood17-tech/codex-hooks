@@ -1,17 +1,17 @@
 ---
-name: Feature request
-about: Propose a new requirement or capability
+name: Запрос на функцию
+about: Предложите новое требование или возможность
 title: ""
 labels: enhancement
 assignees: ""
 ---
 
-## Requirement
+## Требование
 
-## Event
+## Событие
 
-## Data Owner
+## Владелец данных
 
-## Proposed Rule Shape
+## Предлагаемая структура правила
 
-## Acceptance Gate
+## Критерий приёмки

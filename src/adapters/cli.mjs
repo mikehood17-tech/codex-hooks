@@ -97,7 +97,7 @@ function errorResultFor(input, error) {
   return {
     event: { instance: { id: null, event_name: input?.hook_event_name ?? 'unknown' } },
     fired_rule_id: null,
-    output: { continue: true, systemMessage: `codex-hooks error: ${error.message ?? String(error)}` },
+    output: { continue: true, systemMessage: `Ошибка codex-hooks: ${error.message ?? String(error)}` },
     error: toErrorPDU(error, 'executor'),
   }
 }
@@ -117,7 +117,7 @@ function writeLog(input, result, logPath, started, createdAt, redactionPatterns,
   try {
     appendLog(record, { logPath })
   } catch (caught) {
-    process.stderr.write(`codex-hooks log write failed: ${caught.message ?? String(caught)}\n`)
+    process.stderr.write(`Не удалось записать журнал codex-hooks: ${caught.message ?? String(caught)}\n`)
   }
 }
 
@@ -155,7 +155,7 @@ async function policyBuildCommand(args) {
     ? policy.requirements.filter(r => r.id === requirementId)
     : policy.requirements
   if (requirements.length === 0) {
-    writeJson({ ok: true, message: 'no requirements matched', requirements: [] })
+    writeJson({ ok: true, message: 'Требования не найдены', requirements: [] })
     return
   }
   const instructions = requirements.map(_buildInstruction)
@@ -168,7 +168,7 @@ function _buildInstruction(requirement) {
     event: requirement.event,
     requirement: requirement.requirement,
     skill: 'codex-hooks-compiler',
-    note: 'feed this bundle to codex-hooks-compiler skill to produce trigger + feature + output rule data; compiler feedback is log information',
+    note: 'Передайте этот набор навыку codex-hooks-compiler, чтобы создать данные правила trigger + feature + output; сообщения компилятора записываются в журнал',
   }
 }
 
@@ -179,7 +179,7 @@ function policyExplainCommand(args) {
   const { rules } = loadRules({ rulesRoot })
   const rule = rules.find(r => r.id === ruleId)
   if (!rule) {
-    process.stderr.write(`rule not found: ${ruleId}\n`)
+    process.stderr.write(`Правило не найдено: ${ruleId}\n`)
     process.exit(1)
   }
   const source = rule.source ?? null
@@ -247,7 +247,7 @@ async function policyVerifyCommand(args) {
   const expected = flagValue(args, '--expect')
   if (!command || !expected) { usage(); return }
   if (event !== 'pre-tool-use') {
-    throw new TypeError('policy verify-command currently supports --event pre-tool-use only')
+    throw new TypeError('Команда policy verify-command пока поддерживает только --event pre-tool-use')
   }
   const input = {
     cwd: process.cwd(),
@@ -343,7 +343,7 @@ function parseOptionalBoolean(flag) {
   if (flag == null) return undefined
   if (flag === 'true') return true
   if (flag === 'false') return false
-  throw new TypeError('expected boolean flag value true|false')
+  throw new TypeError('Ожидается логическое значение флага: true или false')
 }
 
 function decisionFromOutput(output) {
@@ -360,7 +360,7 @@ function writeJson(data) {
 
 function usage() {
   process.stderr.write([
-    'usage: codex-hooks hook [--rules <path>] [--profile <path>] [--config <path>] [--log <path>] [--state <path>] [--fail-closed true|false] [--dry-run true|false]',
+    'Использование: codex-hooks hook [--rules <path>] [--profile <path>] [--config <path>] [--log <path>] [--state <path>] [--fail-closed true|false] [--dry-run true|false]',
     '       codex-hooks run <input.json> [...same flags]',
     '       codex-hooks events',
     '       codex-hooks tools list [--adapter cli|hook|mcp|web] [--type event|feature|fn|system|help] [--status implemented|target|roadmap|hidden|deprecated]',

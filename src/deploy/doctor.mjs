@@ -66,29 +66,29 @@ function detectGitRoot(cwd) {
 
 function checkNodeVersion(version) {
   const major = Number(version.replace(/^v/, '').split('.')[0])
-  if (major >= 20) return pass('node', `${version} satisfies Node.js >= 20`)
-  return fail('node', `${version} does not satisfy Node.js >= 20`)
+  if (major >= 20) return pass('node', `Версия ${version} соответствует требованию Node.js >= 20`)
+  return fail('node', `Версия ${version} не соответствует требованию Node.js >= 20`)
 }
 
 function checkPackageRoot(packageRoot) {
   const ok = fs.existsSync(path.join(packageRoot, 'package.json'))
-  return ok ? pass('package_root', packageRoot) : fail('package_root', `missing package.json at ${packageRoot}`)
+  return ok ? pass('package_root', packageRoot) : fail('package_root', `В ${packageRoot} отсутствует package.json`)
 }
 
 function checkRulesRoot(rulesRoot) {
   const absolute = path.isAbsolute(rulesRoot) ? rulesRoot : rootPath(rulesRoot)
-  return fs.existsSync(absolute) ? pass('rules_root', rulesRoot) : fail('rules_root', `missing rules root: ${rulesRoot}`)
+  return fs.existsSync(absolute) ? pass('rules_root', rulesRoot) : fail('rules_root', `Не найдена корневая папка правил: ${rulesRoot}`)
 }
 
 function checkPolicySync(userPath, rulesRoot) {
   try {
     const report = buildUserRuleSyncReport({ userPath, rulesRoot })
-    if (report.ok) return pass('policy_sync', `${report.requirements.length} requirements match ${report.rules.length} rules`)
+    if (report.ok) return pass('policy_sync', `Требований: ${report.requirements.length}; правил: ${report.rules.length}; данные синхронизированы`)
     const states = [
       ...report.requirements.filter(item => item.state !== 'ok').map(item => `${item.id}:${item.state}`),
       ...report.rules.filter(item => item.state !== 'ok').map(item => `${item.rule_path}:${item.state}`),
     ]
-    return fail('policy_sync', `policy/user.json and rule files are not synchronized: ${states.join(', ')}`)
+    return fail('policy_sync', `policy/user.json и файлы правил не синхронизированы: ${states.join(', ')}`)
   } catch (error) {
     return fail('policy_sync', error.message)
   }
@@ -98,7 +98,7 @@ function checkTargetPath(environment, target) {
   const destination = destinationFor(environment, target)
   const parent = path.dirname(destination)
   if (fs.existsSync(parent)) return pass('target_path', destination)
-  return warn('target_path', `target directory does not exist yet: ${parent}`)
+  return warn('target_path', `Папка назначения пока не существует: ${parent}`)
 }
 
 function checkDataSchemas() {
@@ -111,8 +111,8 @@ function checkDataSchemas() {
     'schema/user-policy.schema.json',
   ]
   const missing = required.filter(file => !fs.existsSync(rootPath(file)))
-  if (missing.length === 0) return pass('data_schemas', 'required data schemas exist')
-  return fail('data_schemas', `missing required data schemas: ${missing.join(',')}`)
+  if (missing.length === 0) return pass('data_schemas', 'Все необходимые схемы данных найдены')
+  return fail('data_schemas', `Не найдены обязательные схемы данных: ${missing.join(',')}`)
 }
 
 function checkEventOwnerCoverage() {
@@ -122,8 +122,8 @@ function checkEventOwnerCoverage() {
     .map(f => f.replace('.command.input.schema.json', ''))
     .sort()
   const actual = listEvents().sort()
-  if (JSON.stringify(expected) === JSON.stringify(actual)) return pass('event_owner_coverage', 'all official events have handlers')
-  return fail('event_owner_coverage', `expected ${expected.join(',')}; got ${actual.join(',')}`)
+  if (JSON.stringify(expected) === JSON.stringify(actual)) return pass('event_owner_coverage', 'Для всех официальных событий имеются обработчики')
+  return fail('event_owner_coverage', `Ожидались события ${expected.join(',')}; получены ${actual.join(',')}`)
 }
 
 function pass(name, message) {

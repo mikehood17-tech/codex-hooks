@@ -22,10 +22,10 @@ export function list(options = {}) {
 }
 
 export function describe(id, options = {}) {
-  if (!id) throw new TypeError('tool id is required')
+  if (!id) throw new TypeError('Не указан идентификатор инструмента')
   const catalog = validate(options.catalog ?? TOOLS_CATALOG)
   const found = entries(catalog).find(entry => entry.id === id || entry.tool.value.id === id)
-  if (!found) throw new TypeError(`tool not found: ${id}`)
+  if (!found) throw new TypeError(`Инструмент не найден: ${id}`)
   return {
     id: found.id,
     group: found.group,
@@ -37,7 +37,7 @@ export function renderHelp(options = {}) {
   const adapter = options.adapter ?? 'cli'
   const rows = list({ ...options, adapter })
   const lines = [
-    `codex-hooks tools for ${adapter}`,
+    `Инструменты codex-hooks для адаптера ${adapter}`,
     '',
     ...rows.map(row => `${row.id} [${row.type}/${row.status}] ${row.title}`),
   ]

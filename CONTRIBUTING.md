@@ -1,27 +1,27 @@
-# Contributing
+# Участие в разработке
 
-`codex-hooks` is handbook-first and schema-first.
+В `codex-hooks` сначала изучают руководство и схемы.
 
-## Development Flow
+## Процесс разработки
 
-1. Read `CLAUDE.md`.
-2. Read the relevant chapter under `docs/handbook/`.
-3. Update handbook or schema before changing runtime behavior.
-4. Keep implementation in ESM `.mjs`.
-5. Run `npm run verify`.
+1. Прочитайте `CLAUDE.md`.
+2. Откройте соответствующую главу в `docs/handbook/`.
+3. Прежде чем менять поведение среды выполнения, обновите руководство или схему.
+4. Пишите реализацию в формате ESM `.mjs`.
+5. Запустите `npm run verify`.
 
-## Boundaries
+## Границы ответственности
 
-- Do not add schema roots for intermediate computation.
-- Do not add alternate rule runtimes.
-- Do not emit hook output fields absent from the official Codex output schema.
-- Keep `README.md` as public navigation; architecture truth belongs in `docs/handbook/`.
+- Не добавляйте корневые схемы для промежуточных вычислений.
+- Не добавляйте альтернативные среды выполнения правил.
+- Не выводите поля хуков, отсутствующие в официальной схеме результата Codex.
+- Используйте `README.md` для навигации; архитектурные сведения принадлежат `docs/handbook/`.
 
-## Pull Requests
+## Запросы на слияние
 
-Pull requests should include:
+В запросе на слияние укажите:
 
-- The owner boundary changed.
-- The schema or handbook chapter changed.
-- The verification command output.
-- Any remaining risk.
+- Изменённую границу ответственности.
+- Изменённую схему или главу руководства.
+- Результаты команды проверки.
+- Оставшиеся риски.
