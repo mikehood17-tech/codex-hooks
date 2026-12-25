@@ -1,76 +1,76 @@
-# Changelog
+# История изменений
 
-## 0.2.0 - 2026-06-11
+## 0.2.0 — 2026-06-11
 
-- Refreshed the OpenAI Codex generated hook schema mirror metadata to commit `7c2394808ed09b1e3aae254f12c027ff657e8f20`.
-- Added status-owned hook-state data for bounded, project-scoped hook control state.
-- Added the `block-first-time` feature and bundled first-use structural-search gates for `rg` and `find`, scoped by `cwd + session_id + compact_mark + feature key`.
-- Added `schema/tools.schema.json` as the external callable object tree for event, feature, fn, system, and help objects.
-- Added CLI `tools list`, `tools describe`, and `tools help` projections over the tools owner, with adapter status for CLI, hook, MCP, and web surfaces.
-- Fixed `PermissionRequest` projection of stateful `pre-tool-use` rules so stateless callers skip `block-first-time` instead of crashing, while state-backed callers commit first-time status.
+- Обновлены метаданные зеркала сгенерированных схем хуков OpenAI Codex до коммита `7c2394808ed09b1e3aae254f12c027ff657e8f20`.
+- Добавлены данные состояния хуков под управлением status для ограниченного состояния управления хуками, изолированного по проекту.
+- Добавлена функция `block-first-time` и встроенные ограничения первого структурного поиска через `rg` и `find`, ограниченные `cwd + session_id + compact_mark + feature key`.
+- Добавлена `schema/tools.schema.json` — внешнее дерево вызываемых объектов для событий, функций, fn, system и help.
+- Добавлены CLI-представления владельца tools: `tools list`, `tools describe` и `tools help`, со статусом адаптеров CLI, hook, MCP и web.
+- Исправлена проекция правил `pre-tool-use` с состоянием для `PermissionRequest`: вызовы без хранилища состояния пропускают `block-first-time`, а не завершаются с ошибкой; вызовы с состоянием фиксируют результат первого срабатывания.
 
-## 0.1.28 - 2026-05-30
+## 0.1.28 — 2026-05-30
 
-- Refreshed the OpenAI Codex generated hook schema mirror to commit `3e7baa00e43419967d90d6ad9cef40f58d5ac89f`.
-- Added official subagent tool-call identity support for `PreToolUse` and `PostToolUse` payloads.
-- Added the official `SubagentStop` event owner, rule schema, dispatcher entry, deploy config admission, and tests.
-- Documented the schema mirror stale-check path and the handler/root-schema/user-policy sync requirements for future schema refreshes.
+- Обновлено зеркало сгенерированных схем хуков OpenAI Codex до коммита `3e7baa00e43419967d90d6ad9cef40f58d5ac89f`.
+- Добавлена поддержка официальных идентификаторов вызовов инструментов субагентами в данных `PreToolUse` и `PostToolUse`.
+- Добавлен владелец события `SubagentStop`, схема правила, запись в диспетчере, разрешение в конфигурации установки и тесты.
+- Описаны проверка устаревания зеркала схем и требования синхронизации обработчика, корневой схемы и пользовательской политики при обновлении схем.
 
-## 0.1.27 - 2026-05-22
+## 0.1.27 — 2026-05-22
 
-- Documented the official semantics and permission-mode policy for all nine Codex hook events.
-- Added event-owned permission mode gates for every event whose official input schema contains `permission_mode`.
-- Updated full-surface fixtures to use `permission_mode=bypassPermissions`.
+- Описаны официальная семантика и политика режимов доступа для всех девяти событий хуков Codex.
+- Для каждого события, чья официальная схема входных данных содержит `permission_mode`, добавлена проверка режима доступа, принадлежащая событию.
+- Тестовые данные для полного набора событий обновлены: используется `permission_mode=bypassPermissions`.
 
-## 0.1.26 - 2026-05-22
+## 0.1.26 — 2026-05-22
 
-- Changed `PermissionRequest` into a full-access mode gate: non-`bypassPermissions` requests return official deny output with restart guidance.
-- Kept compatible `pre-tool-use` rule projection only after the full-access mode gate passes.
+- `PermissionRequest` преобразован в проверку полного доступа: запросы не из `bypassPermissions` возвращают официальный отказ с инструкцией перезапустить Codex.
+- Совместимые правила `pre-tool-use` применяются только после успешной проверки полного доступа.
 
-## 0.1.25 - 2026-05-22
+## 0.1.25 — 2026-05-22
 
-- Added deploy-time `--log` propagation so rendered and installed Codex hook commands can write JSONL runtime observations.
-- Logged fail-closed executor error PDU data from CLI hook/run executions.
-- Routed `PermissionRequest` through compatible `pre-tool-use` rule data and mapped allow/deny results back to official PermissionRequest output.
+- Добавлена передача `--log` при установке, чтобы созданные и установленные команды хуков Codex могли записывать наблюдения среды выполнения в JSONL.
+- Ошибки исполнителя в режиме fail-closed при запуске CLI-команд hook/run записываются как данные PDU ошибки.
+- `PermissionRequest` использует совместимые данные правил `pre-tool-use` и преобразует allow/deny в официальный ответ PermissionRequest.
 
-## 0.1.24 - 2026-05-22
+## 0.1.24 — 2026-05-22
 
-- Added `docs/handbook/model-onboarding.html` as the fast path for Codex to route natural-language requests to owners, schemas, files, and verification.
-- Linked the model onboarding chapter from the global handbook navigation and public README.
+- Добавлена `docs/handbook/model-onboarding.html` — быстрый путь для маршрутизации запросов на естественном языке к владельцам, схемам, файлам и командам проверки.
+- Глава о подготовке модели добавлена в общую навигацию руководства и публичный README.
 
-## 0.1.23 - 2026-05-22
+## 0.1.23 — 2026-05-22
 
-- Added `docs/handbook/usage.html` with CLI install, policy sync, rule smoke test, hook render/install, and log/status examples.
-- Linked the Usage chapter from the handbook reading order and chapter map.
+- Добавлена `docs/handbook/usage.html` с примерами установки CLI, синхронизации политик, проверки правил, генерации/установки хуков и просмотра журналов/статуса.
+- Глава «Использование» добавлена в порядок чтения руководства и карту глав.
 
-## 0.1.22 - 2026-05-22
+## 0.1.22 — 2026-05-22
 
-- Removed the remaining core schema bypass helpers after the root schema tree switch.
-- Added deploy executable coverage for rendered hooks, doctor gates, and dry-run install data.
-- Expanded root schema traversal tests for system schemas and clarified feature schemas as referenced modules, not event tuple members.
+- После перехода на корневое дерево схем удалены оставшиеся вспомогательные функции обхода основных схем.
+- Добавлены тесты исполняемого кода установки для созданных хуков, проверок doctor и данных пробной установки.
+- Расширены тесты обхода корневой схемы для системных схем; уточнено, что схемы функций — подключаемые модули, а не элементы кортежа события.
 
-## 0.1.21 - 2026-05-22
+## 0.1.21 — 2026-05-22
 
-- Added root schema graph manifest at `schema/codex-hooks.schema.json`.
-- Routed runtime schema access through `schema2object.Loader.resolve()`.
-- Ref-linked event rule features and outputs to module-owned and official schemas.
+- Добавлен манифест графа корневых схем `schema/codex-hooks.schema.json`.
+- Доступ к схемам среды выполнения направлен через `schema2object.Loader.resolve()`.
+- Схемы правил событий связаны через `$ref` со схемами функций владельцев модулей и официальными схемами.
 
-## 0.1.20 - 2026-05-22
+## 0.1.20 — 2026-05-22
 
-- Replaced canonical runtime rule shape with `trigger + feature + output`.
-- Added module-owned `bash-command` feature schema and handler.
-- Migrated bundled rules away from `fields[]`, `conditions[]`, `process`, `params`, and `write`.
+- Каноническая структура правила среды выполнения заменена на `trigger + feature + output`.
+- Добавлены схема функции `bash-command`, принадлежащая модулю, и её обработчик.
+- Встроенные правила переведены с `fields[]`, `conditions[]`, `process`, `params` и `write`.
 
-## 0.1.19 - 2026-05-22
+## 0.1.19 — 2026-05-22
 
-- Added policy sync to deploy doctor.
-- Updated handbook, boot cards, and compiler skill for user-owned requirement `enabled`.
-- Made Bash command rules guard on `$.tool_name == "Bash"` and made field conditions short-circuit.
-- Made Bash command field processors return no-match on parser failure instead of failing the hook.
-- Kept hook runtime independent from authoring requirements while deploy gates enforce coherence.
+- В deploy doctor добавлена синхронизация политик.
+- Руководство, стартовые памятки и навык компилятора обновлены для пользовательского поля `enabled` у требований.
+- Для правил команд Bash добавлена проверка `$.tool_name == "Bash"`, а условия полей переведены на короткое замыкание.
+- Обработчики полей команд Bash при ошибке разбора возвращают отсутствие совпадения, а не прерывают хук.
+- Среда выполнения хуков отделена от требований авторинга; проверки установки подтверждают их согласованность.
 
-## 0.1.18 - 2026-05-22
+## 0.1.18 — 2026-05-22
 
-- Added user-owned `enabled` state to `policy/user.json` requirements.
-- Enforced normalized `enabled` equality between requirements and runtime rules.
-- Documented rule `enabled` as compiled projection with default `true`.
+- В требования `policy/user.json` добавлен пользовательский статус `enabled`.
+- Обеспечено совпадение нормализованного `enabled` между требованиями и правилами среды выполнения.
+- Поле `enabled` правила описано как проекция компиляции со значением по умолчанию `true`.

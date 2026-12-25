@@ -59,6 +59,7 @@
 
   <section id="summary">
     <h2>Summary</h2>
+    <p lang="ru"><a href="README.ru.md">Открыть русскоязычное руководство</a></p>
     <p><strong>codex-hooks</strong> is moving toward a hook rule compiler plus a deterministic schema-transition runtime. It exists to turn Codex permission-management hell, missing plugin-like capabilities, and temporary development scripts into a user-to-Codex development foundation with schema, owner, and test boundaries. Humans express desired safety, workflow, or feature behavior in natural language; Codex turns that request into <code>policy/user.json</code> requirements, matching rule files, feature modules, verification evidence, and install actions. The hook runtime executes rule data without model calls.</p>
     <p>The core event formula is <code>input schema --(rule schema)--&gt; output schema</code>. Rule schema is the event-trigger contract: official input path values trigger module-owned features and produce official output data.</p>
     <p>Current implementation uses the canonical data-ontology runtime: event input, event rule, event output, plus system log/status/config/deploy data. Rule data is trigger + feature + output only.</p>

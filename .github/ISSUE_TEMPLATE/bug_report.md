@@ -1,27 +1,27 @@
 ---
-name: Bug report
-about: Report a runtime, schema, or deployment defect
+name: Сообщение об ошибке
+about: Сообщите о дефекте среды выполнения, схемы или установки
 title: ""
 labels: bug
 assignees: ""
 ---
 
-## Summary
+## Краткое описание
 
-## Owner Boundary
+## Граница ответственности
 
-Which owner is affected: event, policy, deploy, log, status, config, schema, or handbook?
+Какой компонент затронут: event, policy, deploy, log, status, config, schema или handbook?
 
-## Reproduction
+## Воспроизведение
 
 1.
 2.
 3.
 
-## Expected Output
+## Ожидаемый результат
 
-## Actual Output
+## Фактический результат
 
-## Verification
+## Проверка
 
-Command and output:
+Команда и её вывод:

@@ -18,7 +18,7 @@ export function createInstallPlan(options = {}) {
       {
         name: 'hook_config',
         status: 'pass',
-        message: `rendered ${Object.keys(hookConfig.hooks).length} hook event entries`,
+        message: `Сформировано записей событий хуков: ${Object.keys(hookConfig.hooks).length}`,
       },
     ],
     installation: {

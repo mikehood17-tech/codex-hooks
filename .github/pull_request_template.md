@@ -1,11 +1,11 @@
-## Summary
+## Краткое описание
 
-## Owner Boundary
+## Граница ответственности
 
-## Handbook or Schema Change
+## Изменения руководства или схемы
 
-## Verification
+## Проверка
 
 - [ ] npm run verify
 
-## Risk
+## Риски

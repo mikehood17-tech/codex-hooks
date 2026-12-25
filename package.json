@@ -1,7 +1,7 @@
 {
   "name": "codex-hooks",
   "version": "0.2.0",
-  "description": "Schema-first operating layer for Codex hooks: policy, state, diagnostics, and verified guardrails.",
+  "description": "Схемно-ориентированный слой управления хуками Codex: политики, состояние, диагностика и проверенные защитные ограничения.",
   "type": "module",
   "license": "MIT",
   "repository": {
